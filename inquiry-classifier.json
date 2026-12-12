@@ -1,0 +1,376 @@
+{
+  "name": "Inquiry Classifier – keyword MVP",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -144,
+        224
+      ],
+      "id": "1e2e34b1-8a68-4a26-8d49-ea3d4d7a256d",
+      "name": "Start (manual test)"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  { json: { isim: \"Ayşe\", mesaj: \"Almanya'da yüksek lisans yapmak istiyorum, başvuru süreci nasıl?\" } },\n  { json: { isim: \"Mehmet\", mesaj: \"Mavi kart ile iş bulmak için CV'mi nasıl hazırlamalıyım?\" } },\n  { json: { isim: \"Zeynep\", mesaj: \"Berlin'e taşınacağım, Anmeldung ve ev bulma konusunda yardım lazım.\" } },\n  { json: { isim: \"Can\", mesaj: \"Merhaba, fiyatlarınız nedir?\" } },\n  { json: { isim: \"Deniz\", mesaj: \"Üniversiteden sonra Almanya'da iş bulabilir miyim?\" } }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        64,
+        224
+      ],
+      "id": "08368d04-da73-414a-b240-d3a954888fc5",
+      "name": "Sample inquiries (synthetic)"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.mesaj }}",
+                    "rightValue": "=lisans|üniversite",
+                    "operator": {
+                      "type": "string",
+                      "operation": "regex"
+                    },
+                    "id": "4a8f06df-18a4-4c2c-9997-3881ea6f6979"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Eğitim"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "5e6b2459-05b1-466a-8400-1af8ab0148d9",
+                    "leftValue": "={{ $json.mesaj }}",
+                    "rightValue": "iş|CV",
+                    "operator": {
+                      "type": "string",
+                      "operation": "regex"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Kariyer"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "26c4c5e2-fc5b-4143-8080-15863244dbf3",
+                    "leftValue": "={{ $json.mesaj }}",
+                    "rightValue": "=taşın|Anmeldung",
+                    "operator": {
+                      "type": "string",
+                      "operation": "regex"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Taşınma"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        240,
+        192
+      ],
+      "id": "fd543db8-5161-45c9-b230-505acd5cae4b",
+      "name": "Route by topic (keyword rules)"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cd5fe268-d90b-47c6-8878-0f7a4be4f566",
+              "name": "cevap_taslagi",
+              "value": "=Merhaba {{ $json.isim }}, eğitim danışmanımız size 24 saat içinde dönecek.",
+              "type": "string"
+            },
+            {
+              "id": "ca1d1b2e-5ab4-486e-b1db-d15c955a1de0",
+              "name": "=segment",
+              "value": "Eğitim",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        560,
+        -48
+      ],
+      "id": "5a14e8bb-9a9b-4e54-a571-bf1cf972facd",
+      "name": "Tag: Education + reply draft"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "318186d0-b6a3-4f2f-842c-39b8de1a34fc",
+              "name": "=cevap_taslagi",
+              "value": "=Merhaba {{ $json.isim }}, eğitim danışmanımız size 24 saat içinde dönecek.",
+              "type": "string"
+            },
+            {
+              "id": "74193ddd-2154-478e-a5b6-54aa81451d65",
+              "name": "segment",
+              "value": "Kariyer",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        560,
+        128
+      ],
+      "id": "2b6c898a-c0e7-4765-a3fc-fed3e95eab3f",
+      "name": "Tag: Career + reply draft"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7b6eb961-c660-4fcc-b829-b6600d26b757",
+              "name": "cevap_taslagi",
+              "value": "=Merhaba {{ $json.isim }}, eğitim danışmanımız size 24 saat içinde dönecek.",
+              "type": "string"
+            },
+            {
+              "id": "fd4dea0b-516b-41b6-86e8-f2154323b63f",
+              "name": "segment",
+              "value": "Diğer",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        560,
+        464
+      ],
+      "id": "b824fa91-e7ac-4b2f-97c1-05e7cee147b7",
+      "name": "Tag: Other + reply draft"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f436ddf8-32ee-489c-8fb9-e3770fd02c49",
+              "name": "cevap_taslagi",
+              "value": "=Merhaba {{ $json.isim }}, eğitim danışmanımız size 24 saat içinde dönecek.",
+              "type": "string"
+            },
+            {
+              "id": "47412713-b7d4-4dd4-ae9a-330c2ab6150c",
+              "name": "segment",
+              "value": "Taşınma",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        560,
+        288
+      ],
+      "id": "5f82fc5f-24ef-4adb-a30f-368078148260",
+      "name": "Tag: Relocation + reply draft"
+    },
+    {
+      "parameters": {
+        "numberInputs": 4
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        912,
+        176
+      ],
+      "id": "e2d478d7-570b-4d59-bf27-2cadc1e5ea94",
+      "name": "Combine all inquiries"
+    },
+    {
+      "parameters": {
+        "content": "Classifies synthetic customer inquiries for an education/relocation consultancy into Education, Career, Relocation or Other using keyword rules. v2 will replace the Switch with an LLM classifier and add human approval before replies."
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        880,
+        -32
+      ],
+      "id": "0cff9cf9-f45a-49b8-8904-b06e6a327562",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Start (manual test)": {
+      "main": [
+        [
+          {
+            "node": "Sample inquiries (synthetic)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample inquiries (synthetic)": {
+      "main": [
+        [
+          {
+            "node": "Route by topic (keyword rules)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by topic (keyword rules)": {
+      "main": [
+        [
+          {
+            "node": "Tag: Education + reply draft",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tag: Career + reply draft",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tag: Relocation + reply draft",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tag: Other + reply draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tag: Education + reply draft": {
+      "main": [
+        [
+          {
+            "node": "Combine all inquiries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tag: Career + reply draft": {
+      "main": [
+        [
+          {
+            "node": "Combine all inquiries",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Tag: Other + reply draft": {
+      "main": [
+        [
+          {
+            "node": "Combine all inquiries",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Tag: Relocation + reply draft": {
+      "main": [
+        [
+          {
+            "node": "Combine all inquiries",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "8f6a2b70-78ef-49a7-8f25-0de99a392dba",
+  "meta": {
+    "instanceId": "fcf47c67f70604a735d534e66b8b845da076486fdc5ee762a8bba14640bd54ce"
+  },
+  "nodeGroups": [],
+  "id": "qXfeeJPWLGrfOHix",
+  "tags": []
+}
