@@ -1,37 +1,11 @@
 # Inquiry Classifier (n8n)
 
-An n8n automation for an education, career and relocation consultancy:
-it collects customer inquiries, classifies them by topic, drafts a first reply
-and stores everything in a lightweight CRM. Built step by step, with each
-version measured against the previous one.
+An n8n automation for an education, career and relocation consultancy: it collects customer
+inquiries through a form, classifies them by topic with an LLM, drafts a first reply and stores
+everything in a lightweight CRM. Built step by step, with every version measured on the same test sets.
 
-## v2 – Real intake + lightweight CRM
-![Form](v2-form.png)
-![Workflow v2](v2-workflow.png)
-
-1. **n8n Form** collects name, email, country, message and a GDPR consent checkbox (all fields required)
-2. **Normalize** trims text and lowercases emails
-3. **Validate** flags messages shorter than 10 characters as `invalid` (not classified)
-4. **Route by topic** uses keyword rules (regex) → Education, Career, Relocation or Other
-5. **Save to CRM** writes every inquiry to an n8n Data Table with `segment`, `reply_draft` and `status`
-
-![CRM table](v2-table.png)
-
-## v1 – Keyword MVP
-![Workflow v1](workflow.png)
-
-1. **Sample inquiries:** a Code node generates synthetic customer messages
-2. **Route by topic:** a Switch node matches keywords with regex
-3. **Tag + reply draft:** each branch adds a `segment` field and a reply draft
-4. **Combine:** a Merge node collects all results in one table
-
-## v3 – LLM classifier
-![Workflow v3](v3-workflow.png)
-
-The keyword Switch is replaced by n8n's **Text Classifier** node with **Gemini 3.8 Flash-Lite**
-(temperature 0). Each category has a short description; the prompt tells the model to pick the
-*main* topic when a message mixes several. Requests are throttled (batch size 1, 13 s delay)
-to stay within the free-tier limit of 5 requests/minute.
+**Key result:** replacing keyword rules with an LLM classifier raised accuracy from **33% → 100%**
+on hand-written hard cases and from **87% → 100%** on an unseen holdout set (3/3 runs each).
 
 ## Results
 | Version | Seen set (15, hand-written, hard cases) | Holdout set (15, unseen) |
@@ -55,13 +29,38 @@ Test sets: [`test-set-seen.json`](test-set-seen.json) · [`test-set-holdout.json
   synonyms ("yerleşmek" instead of "taşınmak"), multi-topic messages and short words matching
   inside other words.
 
-Main failure types: missing vocabulary (8), false positive on short words (1), rule order on multi-topic messages (1).
-Turkish morphology makes keyword matching especially brittle (e.g. "çalışabilir" does not match "iş").
+## v3 – LLM classifier
+![Workflow v3](v3-workflow.png)
+
+The keyword Switch is replaced by n8n's **Text Classifier** node with **Gemini 3.8 Flash-Lite**
+(temperature 0). Each category has a short description; the prompt tells the model to pick the
+*main* topic when a message mixes several. Requests are throttled (batch size 1, 13 s delay)
+to stay within the free-tier limit of 5 requests/minute.
+
+## v2 – Real intake + lightweight CRM
+![Form](v2-form.png)
+![Workflow v2](v2-workflow.png)
+
+1. **n8n Form** collects name, email, country, message and a GDPR consent checkbox (all fields required)
+2. **Normalize** trims text and lowercases emails
+3. **Validate** flags messages shorter than 10 characters as `invalid` (not classified)
+4. **Route by topic** uses keyword rules (regex) → Education, Career, Relocation or Other
+5. **Save to CRM** writes every inquiry to an n8n Data Table with `segment`, `reply_draft` and `status`
+
+![CRM table](v2-table.png)
+
+## v1 – Keyword MVP
+![Workflow v1](workflow.png)
+
+1. **Sample inquiries:** a Code node generates synthetic customer messages
+2. **Route by topic:** a Switch node matches keywords with regex
+3. **Tag + reply draft:** each branch adds a `segment` field and a reply draft
+4. **Combine:** a Merge node collects all results in one table
 
 ## What I learned
-- Switch sends an item to the **first** matching rule, so a message like
-  "Can I find a job after university?" lands in Education only.
-- Keyword rules are brittle (e.g. short words matching inside other words).
+- Switch sends an item to the **first** matching rule, so multi-topic messages are routed by rule order.
+- Keyword rules are brittle, especially with Turkish morphology and missing special characters.
+- An evaluation is only as good as its test set: separate the data you tune on from the data you measure on.
 - Validating and normalizing input early keeps the CRM clean.
 - Test data should be synthetic (`example.com`) before anything is shared publicly.
 
@@ -75,10 +74,13 @@ Turkish morphology makes keyword matching especially brittle (e.g. "çalışabil
 - [ ] v6 – Weekly summary report
 
 ## How to run
-- **v1 / v1.1:** import `inquiry-classifier.json` or `inquiry-classifier-v1.1.json` into n8n
-  and click **Execute workflow**. No credentials needed.
+- **v1 / v1.1:** import `inquiry-classifier.json` or `inquiry-classifier-v1.1.json` and click
+  **Execute workflow**. No credentials needed.
 - **v2:** import `inquiry-intake-v2.json`, create a Data Table named `inquiries` with the columns
   `name, email, country, message, segment, reply_draft, status`, select it in the
   **Save to CRM** node, then open the form via the Form Trigger's test URL.
+- **v3:** import `inquiry-classifier-v3.json`, add a **Google Gemini API** credential
+  (free key from Google AI Studio) and select it in the model node. Connect **Start** to either
+  the seen or the holdout test set and click **Execute workflow**.
 
 All data in this repository is synthetic.
