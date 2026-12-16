@@ -1,0 +1,80 @@
+{
+  "description": "Hand-written test set (15 synthetic inquiries), deliberately includes hard cases. Category descriptions in v3 were written while looking at this set, so it is NOT a clean evaluation for v3.",
+  "items": [
+    {
+      "name": "Ayşe",
+      "message": "Almanya'da yüksek lisans yapmak istiyorum, başvuru süreci nasıl?",
+      "expected_category": "Eğitim"
+    },
+    {
+      "name": "Mehmet",
+      "message": "Mavi kart ile iş bulmak için CV'mi nasıl hazırlamalıyım?",
+      "expected_category": "Kariyer"
+    },
+    {
+      "name": "Zeynep",
+      "message": "Berlin'e taşınacağım, Anmeldung ve ev bulma konusunda yardım lazım.",
+      "expected_category": "Taşınma"
+    },
+    {
+      "name": "Can",
+      "message": "Merhaba, fiyatlarınız nedir?",
+      "expected_category": "Diğer"
+    },
+    {
+      "name": "Elif",
+      "message": "Üniversiteden sonra Almanya'da iş bulabilir miyim?",
+      "expected_category": "Kariyer"
+    },
+    {
+      "name": "Burak",
+      "message": "TU Berlin'e başvurdum, kabul gelirse ne yapmalıyım?",
+      "expected_category": "Eğitim"
+    },
+    {
+      "name": "Selin",
+      "message": "Almanca B1 sertifikası ile hemşire olarak çalışabilir miyim?",
+      "expected_category": "Kariyer"
+    },
+    {
+      "name": "Emre",
+      "message": "Eşimle birlikte Münih'e gidiyoruz, nereden başlamalıyız?",
+      "expected_category": "Taşınma"
+    },
+    {
+      "name": "Deniz",
+      "message": "Görüşme için randevu alabilir miyim?",
+      "expected_category": "Diğer"
+    },
+    {
+      "name": "Ali",
+      "message": "Studienkolleg gerekli mi bilmiyorum, lise diplomam var.",
+      "expected_category": "Eğitim"
+    },
+    {
+      "name": "Merve",
+      "message": "Yazılımcıyım, Almanya'daki maaşlar nasıl?",
+      "expected_category": "Kariyer"
+    },
+    {
+      "name": "Kerem",
+      "message": "Almanyada ev bulmak cok zor mu? sehir onerisi?",
+      "expected_category": "Taşınma"
+    },
+    {
+      "name": "Gizem",
+      "message": "Sigorta ve banka hesabı açma konusunda yardımcı oluyor musunuz?",
+      "expected_category": "Taşınma"
+    },
+    {
+      "name": "Ozan",
+      "message": "Instagram'da gördüm, ne iş yapıyorsunuz tam olarak?",
+      "expected_category": "Diğer"
+    },
+    {
+      "name": "Ece",
+      "message": "Master için IELTS kaç olmalı?",
+      "expected_category": "Eğitim"
+    }
+  ]
+}
