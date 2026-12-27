@@ -11,7 +11,7 @@ on hand-written hard cases and from **87% → 100%** on an unseen holdout set (3
 | Version | Seen set (15, hand-written, hard cases) | Holdout set (15, unseen) |
 |---|---|---|
 | v1.1 – Keyword rules (regex) | 33% | 87% |
-| v3 – LLM (Gemini 3.8 Flash-Lite, temp 0) | 100% (3/3 runs) | **100% (3/3 runs)** |
+| v3 – LLM (Gemini 3.5 Flash-Lite, temp 0) | 100% (3/3 runs) | **100% (3/3 runs)** |
 
 Test sets: [`test-set-seen.json`](test-set-seen.json) · [`test-set-holdout.json`](test-set-holdout.json)
 
@@ -32,7 +32,7 @@ Test sets: [`test-set-seen.json`](test-set-seen.json) · [`test-set-holdout.json
 ## v3 – LLM classifier
 ![Workflow v3](v3-workflow.png)
 
-The keyword Switch is replaced by n8n's **Text Classifier** node with **Gemini 3.8 Flash-Lite**
+The keyword Switch is replaced by n8n's **Text Classifier** node with **Gemini 3.5 Flash-Lite**
 (temperature 0). Each category has a short description; the prompt tells the model to pick the
 *main* topic when a message mixes several. Requests are throttled (batch size 1, 13 s delay)
 to stay within the free-tier limit of 5 requests/minute.
