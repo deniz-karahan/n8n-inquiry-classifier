@@ -226,29 +226,7 @@
     },
     {
       "parameters": {
-        "modelName": "models/gemini-3.5-flash-lite",
-        "options": {
-          "temperature": 0
-        }
-      },
-      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
-      "typeVersion": 1.2,
-      "position": [
-        112,
-        480
-      ],
-      "id": "3132364a-ae42-4303-a6a6-49cecb5f66d1",
-      "name": "Gemini 3.8 Flash-Lite (temp 0)",
-      "credentials": {
-        "googlePalmApi": {
-          "id": "jtWtQ9gMkRL1dORv",
-          "name": "Google Gemini(PaLM) Api account"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "content": "Inquiry Classifier – v3 (LLM)\nReplaces the keyword Switch with an LLM Text Classifier (Gemini 3.8 Flash-Lite, temperature 0). Each test message is classified, tagged with a reply draft, and compared with its expected category to calculate accuracy.\nResults: seen set 100% · holdout set 100% · keyword baseline 33% / 87% (see README).",
+        "content": "Inquiry Classifier – v3 (LLM)\nReplaces the keyword Switch with an LLM Text Classifier (Gemini 3.5 Flash-Lite, temperature 0). Each test message is classified, tagged with a reply draft, and compared with its expected category to calculate accuracy.\nResults: seen set 100% · holdout set 100% · keyword baseline 33% / 87% (see README).",
         "height": 208,
         "width": 288
       },
@@ -274,6 +252,28 @@
       ],
       "id": "636798bc-e6d9-4272-ba18-3480d66a9854",
       "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {
+          "temperature": 0
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        112,
+        480
+      ],
+      "id": "3132364a-ae42-4303-a6a6-49cecb5f66d1",
+      "name": "Gemini 3.5 Flash-Lite (temp 0)",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "jtWtQ9gMkRL1dORv",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
     }
   ],
   "pinData": {},
@@ -392,7 +392,7 @@
         ]
       ]
     },
-    "Gemini 3.8 Flash-Lite (temp 0)": {
+    "Gemini 3.5 Flash-Lite (temp 0)": {
       "ai_languageModel": [
         [
           {
@@ -409,7 +409,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "a4837f1e-072b-4ee1-b8dd-85f50dafc4b9",
+  "versionId": "4b1d5631-1714-4078-b934-64e44d2f9f22",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "fcf47c67f70604a735d534e66b8b845da076486fdc5ee762a8bba14640bd54ce"
